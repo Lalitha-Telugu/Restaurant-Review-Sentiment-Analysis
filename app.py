@@ -69,21 +69,42 @@ if st.button("Predict Sentiment"):
         # Convert text into numerical features
         review_vector = cv.transform([cleaned_review])
 
-        # Predict sentiment
-        prediction = model.predict(review_vector)[0]
+        
+# Predict sentiment using the ML model
+prediction = model.predict(review_vector)[0]
 
-        # Prediction probabilities
-        probabilities = model.predict_proba(review_vector)[0]
+# Get prediction probabilities
+probabilities = model.predict_proba(review_vector)[0]
 
-        if prediction == 1:
-            st.success("Predicted Sentiment: Positive")
-        else:
-            st.error("Predicted Sentiment: Negative")
+# Temporary rule-based correction for clear negative phrases
+negative_patterns = [
+    r"\bnever\s+(visit|go|return)\b",
+    r"\bnever\s+come\s+back\b",
+    r"\bnever\s+coming\s+back\b",
+    r"\bwill\s+not\s+(visit|go|return)\b",
+    r"\bwon't\s+(visit|go|return)\b"
+]
 
-        st.write(
-            f"Prediction Probability: "
-            f"{probabilities[prediction] * 100:.2f}%"
-        )
+# Check the original review
+review_lower = review.lower()
 
+rule_override = any(
+    re.search(pattern, review_lower)
+    for pattern in negative_patterns
+)
+
+if rule_override:
+    prediction = 0
+    st.error("Predicted Sentiment: Negative")
+    st.caption("Negative sentiment identified using a rule-based correction.")
+else:
+    if prediction == 1:
+        st.success("Predicted Sentiment: Positive")
     else:
-        st.warning("Please enter a review.")
+        st.error("Predicted Sentiment: Negative")
+
+    st.write(
+        f"Model Prediction Probability: "
+        f"{probabilities[prediction] * 100:.2f}%"
+    )
+
