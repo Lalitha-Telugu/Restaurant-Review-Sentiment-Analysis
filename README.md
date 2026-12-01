@@ -8,6 +8,14 @@ The main objective is to analyze customer opinions and predict whether a restaur
 
 Three Naive Bayes models are implemented and compared to identify the best-performing model.
 
+
+## 🚀 Live Demo
+
+Try the Restaurant Review Sentiment Analysis application:
+
+[Click here to open the Streamlit App](PASTE_YOUR_STREAMLIT_URL_HERE)
+
+
 ## Dataset Description
 
 - Total reviews: 1,000
